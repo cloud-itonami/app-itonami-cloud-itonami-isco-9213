@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { FarmCrewTask } from './FarmCrewTask.js';
+import type { Isco9213ConceptNode } from './Isco9213ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,26 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace SupplyChainRecord {
+export namespace Isco9213CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isLowStock'
-    | 'lastUpdated'
-    | 'quantity'
-    | 'supplyType'
-    | 'unitOfMeasure'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly suppliesTasks: FarmCrewTask.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isco9213ConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -44,15 +58,15 @@ export namespace SupplyChainRecord {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -68,33 +82,33 @@ export namespace SupplyChainRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsLowStock'
+     *   display name: 'MappingRelation'
      */
-    readonly isLowStock: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastUpdated'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastUpdated: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Quantity'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly quantity: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SupplyType'
+     *   display name: 'TargetConceptCode'
      */
-    readonly supplyType: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'UnitOfMeasure'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly unitOfMeasure: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace SupplyChainRecord {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<SupplyChainRecord, SupplyChainRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco9213CrosswalkEdge, Isco9213CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SupplyChainRecord.Props = keyof SupplyChainRecord.Props,
-  > = $Osdk.Instance<SupplyChainRecord, OPTIONS, K>;
+    K extends keyof Isco9213CrosswalkEdge.Props = keyof Isco9213CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco9213CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SupplyChainRecord.Props = keyof SupplyChainRecord.Props,
+    K extends keyof Isco9213CrosswalkEdge.Props = keyof Isco9213CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface SupplyChainRecord extends $ObjectTypeDefinition {
+export interface Isco9213CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'SupplyChainRecord';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco9213CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: SupplyChainRecord.ObjectSet;
-    props: SupplyChainRecord.Props;
-    linksType: SupplyChainRecord.Links;
-    strictProps: SupplyChainRecord.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'SupplyChainRecord';
-    description: "A record tracking supply inputs and outputs for the mixed farm's logistics coordination.";
-    displayName: 'Supply Chain Record';
+    objectSet: Isco9213CrosswalkEdge.ObjectSet;
+    props: Isco9213CrosswalkEdge.Props;
+    linksType: Isco9213CrosswalkEdge.Links;
+    strictProps: Isco9213CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco9213CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-9213 concepts to external registries.';
+    displayName: 'ISCO-9213 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +160,30 @@ export interface SupplyChainRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      suppliesTasks: $ObjectMetadata.Link<FarmCrewTask, true>;
+      sourceConcept: $ObjectMetadata.Link<Isco9213ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -167,15 +193,15 @@ export interface SupplyChainRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,33 +217,33 @@ export interface SupplyChainRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsLowStock'
+       *   display name: 'MappingRelation'
        */
-      isLowStock: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastUpdated'
+       *   display name: 'OntologyVerificationState'
        */
-      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Quantity'
+       *   display name: 'RepositoryAnchorId'
        */
-      quantity: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SupplyType'
+       *   display name: 'TargetConceptCode'
        */
-      supplyType: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'UnitOfMeasure'
+       *   display name: 'TargetSchemeCode'
        */
-      unitOfMeasure: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface SupplyChainRecord extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.SupplyChainRecord';
+    rid: 'ri.Isco9213CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const SupplyChainRecord = {
+export const Isco9213CrosswalkEdge = {
   type: 'object',
-  apiName: 'SupplyChainRecord',
+  apiName: 'Isco9213CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.SupplyChainRecord',
+    rid: 'ri.Isco9213CrosswalkEdge',
   },
-} satisfies SupplyChainRecord & { internalDoNotUseMetadata: { rid: string } } as SupplyChainRecord;
+} satisfies Isco9213CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco9213CrosswalkEdge;
