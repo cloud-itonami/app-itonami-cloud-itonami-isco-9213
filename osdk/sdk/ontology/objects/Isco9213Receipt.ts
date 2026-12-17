@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { FarmCrewMember } from './FarmCrewMember.js';
+import type { Isco9213SchemeEntry } from './Isco9213SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,32 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace AnimalWelfareRecord {
+export namespace Isco9213Receipt {
   export type PropertyKeys =
-    | 'animalGroup'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isCompliant'
-    | 'lastInspection'
-    | 'populationCount'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'welfareScore';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly monitoredByMember: $SingleLinkAccessor<FarmCrewMember>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco9213SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AnimalGroup'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly animalGroup: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,12 +58,6 @@ export namespace AnimalWelfareRecord {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -74,21 +70,39 @@ export namespace AnimalWelfareRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsCompliant'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isCompliant: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastInspection'
+     *   display name: 'ReceiptId'
      */
-    readonly lastInspection: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'PopulationCount'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly populationCount: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -104,41 +118,41 @@ export namespace AnimalWelfareRecord {
     /**
      *   property status: active
      *
-     *   display name: 'WelfareScore'
+     *   display name: 'VerifiedAt'
      */
-    readonly welfareScore: $PropType['double'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<AnimalWelfareRecord, AnimalWelfareRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco9213Receipt, Isco9213Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AnimalWelfareRecord.Props = keyof AnimalWelfareRecord.Props,
-  > = $Osdk.Instance<AnimalWelfareRecord, OPTIONS, K>;
+    K extends keyof Isco9213Receipt.Props = keyof Isco9213Receipt.Props,
+  > = $Osdk.Instance<Isco9213Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AnimalWelfareRecord.Props = keyof AnimalWelfareRecord.Props,
+    K extends keyof Isco9213Receipt.Props = keyof Isco9213Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface AnimalWelfareRecord extends $ObjectTypeDefinition {
+export interface Isco9213Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'AnimalWelfareRecord';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco9213Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: AnimalWelfareRecord.ObjectSet;
-    props: AnimalWelfareRecord.Props;
-    linksType: AnimalWelfareRecord.Links;
-    strictProps: AnimalWelfareRecord.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'AnimalWelfareRecord';
-    description: 'A record tracking animal welfare metrics and compliance for livestock operations.';
-    displayName: 'Animal Welfare Record';
+    objectSet: Isco9213Receipt.ObjectSet;
+    props: Isco9213Receipt.Props;
+    linksType: Isco9213Receipt.Links;
+    strictProps: Isco9213Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco9213Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-9213.';
+    displayName: 'ISCO-9213 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,24 +160,24 @@ export interface AnimalWelfareRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      monitoredByMember: $ObjectMetadata.Link<FarmCrewMember, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco9213SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AnimalGroup'
+       *   display name: 'CanonicalTargetId'
        */
-      animalGroup: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,12 +193,6 @@ export interface AnimalWelfareRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -197,21 +205,39 @@ export interface AnimalWelfareRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsCompliant'
+       *   display name: 'OntologyVerificationState'
        */
-      isCompliant: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastInspection'
+       *   display name: 'ReceiptId'
        */
-      lastInspection: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PopulationCount'
+       *   display name: 'RepositoryAnchorId'
        */
-      populationCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -227,25 +253,25 @@ export interface AnimalWelfareRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'WelfareScore'
+       *   display name: 'VerifiedAt'
        */
-      welfareScore: $PropertyDef<'double', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.AnimalWelfareRecord';
+    rid: 'ri.Isco9213Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const AnimalWelfareRecord = {
+export const Isco9213Receipt = {
   type: 'object',
-  apiName: 'AnimalWelfareRecord',
+  apiName: 'Isco9213Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.AnimalWelfareRecord',
+    rid: 'ri.Isco9213Receipt',
   },
-} satisfies AnimalWelfareRecord & { internalDoNotUseMetadata: { rid: string } } as AnimalWelfareRecord;
+} satisfies Isco9213Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco9213Receipt;
